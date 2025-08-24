@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "952090110327",
+    "firebase_url": "https://productivityoptimizer-65378-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "productivityoptimizer-65378",
+    "storage_bucket": "productivityoptimizer-65378.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:952090110327:android:73f2aabda6148abbc25972",
+        "android_client_info": {
+          "package_name": "hr.ferit.mihaellackovic.productivityoptimizer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAbCxGZIiRHwLEfLh7BDv3SxNES9L_fy8U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
