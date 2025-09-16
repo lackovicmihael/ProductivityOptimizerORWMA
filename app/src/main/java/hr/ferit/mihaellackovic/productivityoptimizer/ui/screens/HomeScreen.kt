@@ -36,92 +36,41 @@ fun HomeScreen(navController: NavController, quoteViewModel: QuoteViewModel) {
             .padding(horizontal = 24.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(
-            text = "Welcome back 👋",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-        )
+        Text("Welcome back 👋", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
 
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            QuickActionCard(
-                icon = Icons.Default.Timer,
-                title = "Start Focus Session",
-            onClick = {
-                    navController.navigate(NavigationItem.Timer.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            QuickActionCard(Icons.Default.Timer, "Start Focus Session") {
+                navController.navigate(NavigationItem.Timer.route) {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-            )
-            QuickActionCard(
-                icon = Icons.Default.List,
-                title = "View Your Tasks",
-                onClick = {
-                    navController.navigate(NavigationItem.Timer.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+            }
+            QuickActionCard(Icons.Default.List, "View Your Tasks") {
+                navController.navigate(NavigationItem.Timer.route) {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-            )
-            QuickActionCard(
-                icon = Icons.Default.Edit,
-                title = "Add a New Quote",
-                onClick = {
-                    navController.navigate(NavigationItem.Quotes.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+            }
+            QuickActionCard(Icons.Default.Edit, "Add a New Quote") {
+                navController.navigate(NavigationItem.Quotes.route) {
+                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
                 }
-            )
+            }
         }
 
         if (starredQuotes.isNotEmpty()) {
             Spacer(modifier = Modifier.height(24.dp))
-            Text(
-                text = "Starred Quotes",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
+            Text("Starred Quotes", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(starredQuotes) { quote ->
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = NoteCardColor),
-                        shape = RoundedCornerShape(20.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .border(
-                                width = 1.dp,
-                                color = Color.Gray,
-                                shape = RoundedCornerShape(20.dp)
-                            )
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Text(
-                                text = "\"${quote.text}\"",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Medium
-                            )
-                            if (quote.author.isNotBlank()) {
-                                Spacer(modifier = Modifier.height(4.dp))
-                                Text(
-                                    text = "- ${quote.author}",
-                                    fontSize = 12.sp,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
+                    QuoteCard(quote.text, quote.author)
                 }
             }
         }
@@ -133,31 +82,36 @@ fun QuickActionCard(icon: ImageVector, title: String, onClick: () -> Unit) {
     Card(
         colors = CardDefaults.cardColors(containerColor = NoteCardColor),
         shape = RoundedCornerShape(20.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+        elevation = CardDefaults.cardElevation(10.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = 1.dp,
-                color = Color.Gray,
-                shape = RoundedCornerShape(20.dp)
-            )
+            .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(20.dp))
             .clickable { onClick() }
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = MaterialTheme.colorScheme.primary
-            )
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(16.dp)) {
+            Icon(imageVector = icon, contentDescription = title, tint = MaterialTheme.colorScheme.primary)
             Spacer(modifier = Modifier.width(16.dp))
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Medium
-            )
+            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Medium)
+        }
+    }
+}
+
+@Composable
+fun QuoteCard(text: String, author: String) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = NoteCardColor),
+        shape = RoundedCornerShape(20.dp),
+        elevation = CardDefaults.cardElevation(10.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(20.dp))
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text("\"$text\"", fontSize = 16.sp, fontWeight = FontWeight.Medium)
+            if (author.isNotBlank()) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text("- $author", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }

@@ -2,55 +2,41 @@ package hr.ferit.mihaellackovic.productivityoptimizer.viewmodel
 
 import androidx.lifecycle.ViewModel
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.ktx.toObject
 import hr.ferit.mihaellackovic.productivityoptimizer.model.Task
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
 class TaskViewModel : ViewModel() {
 
-    private val firestore = FirebaseFirestore.getInstance()
-    private val tasksCollection = firestore.collection("tasks")
+    private val tasksCollection = FirebaseFirestore.getInstance().collection("tasks")
 
     private val _tasks = MutableStateFlow<List<Task>>(emptyList())
     val tasks: StateFlow<List<Task>> = _tasks
 
     init {
-        fetchTasks()
-    }
-
-    private fun fetchTasks() {
-        tasksCollection
-            .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.ASCENDING)
-            .addSnapshotListener { snapshot, error ->
-                if (error != null || snapshot == null) return@addSnapshotListener
-                val taskList = snapshot.documents.mapNotNull { doc ->
-                    val task = doc.toObject<Task>()
-                    task?.copy(id = doc.id)
-                }
-                _tasks.value = taskList
-            }
-    }
-
-    fun addTask(text: String) {
-        val newTask = Task(text = text, completed = false)
-        tasksCollection.add(newTask)
-    }
-
-    fun updateTask(task: Task) {
-        task.id.let { id ->
-            tasksCollection.document(id).set(task)
+        tasksCollection.addSnapshotListener { snapshot, _ ->
+            _tasks.value = snapshot?.mapNotNull { doc ->
+                doc.toObject(Task::class.java)?.copy(id = doc.id)
+            } ?: emptyList()
         }
     }
 
-    fun deleteTask(task: Task) {
-        task.id.let { id ->
-            tasksCollection.document(id).delete()
+    fun addTask(text: String) {
+        if (text.isNotBlank()) {
+            val newTask = Task("", text.trim(), false, System.currentTimeMillis())
+            tasksCollection.add(newTask)
         }
     }
 
     fun toggleTaskDone(task: Task) {
-        val updatedTask = task.copy(completed = !task.completed)
-        updateTask(updatedTask)
+        if (task.id.isNotBlank()) {
+            tasksCollection.document(task.id).update("completed", !task.completed)
+        }
+    }
+
+    fun deleteTask(task: Task) {
+        if (task.id.isNotBlank()) {
+            tasksCollection.document(task.id).delete()
+        }
     }
 }

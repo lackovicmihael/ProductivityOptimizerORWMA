@@ -37,11 +37,7 @@ fun QuoteScreen(quoteViewModel: QuoteViewModel) {
             .padding(WindowInsets.systemBars.asPaddingValues())
             .padding(horizontal = 24.dp, vertical = 16.dp)
     ) {
-        Text(
-            text = "Be inspired",
-            style = MaterialTheme.typography.headlineMedium,
-            fontWeight = FontWeight.Bold,
-        )
+        Text("Be inspired", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
 
         OutlinedTextField(
             value = quoteText,
@@ -65,12 +61,10 @@ fun QuoteScreen(quoteViewModel: QuoteViewModel) {
             keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(
                 onDone = {
-                    if (quoteText.isNotBlank() && authorText.isNotBlank()) {
-                        quoteViewModel.addQuote(quoteText, authorText)
-                        quoteText = ""
-                        authorText = ""
-                        focusManager.clearFocus()
-                    }
+                    quoteViewModel.addQuote(quoteText, authorText)
+                    quoteText = ""
+                    authorText = ""
+                    focusManager.clearFocus()
                 }
             )
         )
@@ -92,11 +86,7 @@ fun QuoteScreen(quoteViewModel: QuoteViewModel) {
                     elevation = CardDefaults.cardElevation(10.dp),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .border(
-                            width = 1.dp,
-                            color = Color.Gray,
-                            shape = RoundedCornerShape(20.dp)
-                        )
+                        .border(width = 1.dp, color = Color.Gray, shape = RoundedCornerShape(20.dp))
                 ) {
                     Row(
                         modifier = Modifier
